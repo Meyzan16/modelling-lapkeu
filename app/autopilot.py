@@ -79,6 +79,60 @@ def apply_yahoo(b, income, balance):
     return False
 
 
+def apply_annual(b, income, balance, dividends):
+    """Tambahkan tahun buku baru dan dividen ke riwayat tahunan, supaya asumsi model ikut bergerak sendiri."""
+    a = b["annual"]
+    paid = {}
+    for d, v in dividends.items():  # dividen interim dibayar Juni sampai Desember, final Januari sampai Mei tahun berikutnya
+        y = str(d.year if d.month >= 6 else d.year - 1)
+        paid[y] = paid.get(y, 0) + float(v)
+    y, prev = str(income.columns[0])[:4], str(int(str(income.columns[0])[:4]) - 1)
+    if y not in a and prev in a and str(balance.columns[0])[:4] == y:
+        net, eq, nl = _series(income, "Net Income"), _series(balance, "Stockholders Equity"), _series(balance, "Net Loan")
+        if net and eq and len(nl) > 1 and all(map(math.isfinite, (net[0], eq[0], nl[0], nl[1]))) and .3 <= net[0] / a[prev]["net"] <= 3 and .5 <= nl[0] / nl[1] <= 2:
+            off = b.get("official") or {}
+            same = off.get("period") == y + "-12"
+            a[y] = {"net": round(net[0], 3), "equity": round(eq[0], 3), "loans": round(off["amounts"]["loans"][0] if same else a[prev]["loans"] * nl[0] / nl[1], 3),
+                    "prov": round(off["amounts"]["impairment"][0], 3) if same else None, "dps": None}
+    for y, v in a.items():
+        if y in paid:
+            v["dps"] = round(paid[y], 2)
+        elif v["dps"] is None and date.today() >= date(int(y) + 1, 7, 1):
+            v["dps"] = 0  # sampai pertengahan tahun berikutnya tidak ada pembagian
+
+
+RANK = {"resmi": 3, "tahunan": 3, "pembanding": 2, "yahoo": 1, "berita": 1, "hitungan": 0}
+
+
+def add_quarter(b, period, row):
+    """Arsip kuartal hanya bertambah: baris lama dilengkapi, dan angkanya diganti hanya oleh sumber yang lebih kuat."""
+    q = b.setdefault("quarters", {})
+    old = q.get(period)
+    if old is None or RANK[row["src"]] > RANK[old["src"]]:
+        q[period] = {**(old or {"net": None, "nii": None, "loans": None}), **{k: v for k, v in row.items() if v is not None}}
+    else:
+        q[period] = {**row, **{k: v for k, v in old.items() if v is not None}}
+    b["quarters"] = dict(sorted(q.items()))
+
+
+def apply_quarters(b, income, url):
+    """Tambahkan kuartal dari Yahoo. Yahoo memberi angka per kuartal, sedangkan arsip menyimpan jumlah sejak Januari."""
+    for c in sorted(income.columns):
+        p = str(c)[:7]
+        q = b.get("quarters", {})
+        if p[5:] not in ("03", "06", "09", "12") or p in q:
+            continue
+        before = {"net": 0, "nii": 0} if p[5:] == "03" else q.get(f"{p[:5]}{int(p[5:]) - 3:02d}")
+        if not before:
+            continue
+        row = {}
+        for k, n in (("net", "Net Income"), ("nii", "Net Interest Income")):
+            v = float(income.loc[n, c]) / 1e12 if n in income.index else math.nan
+            row[k] = round(before[k] + v, 3) if math.isfinite(v) and before.get(k) is not None else None
+        if row["net"] is not None and .2 <= (row["net"] - before["net"]) / (b["ttm"]["net"] / 4) <= 3:
+            add_quarter(b, p, {**row, "loans": None, "src": "yahoo", "url": url})
+
+
 def financials():
     banks, stale = model.load("banks.json"), []
     for t, b in banks["banks"].items():
@@ -86,6 +140,8 @@ def financials():
             y = _yahoo(t)
             if not apply_yahoo(b, y.quarterly_income_stmt, y.quarterly_balance_sheet):
                 stale.append(t)
+            apply_quarters(b, y.quarterly_income_stmt, f"https://finance.yahoo.com/quote/{t}.JK/financials/")
+            apply_annual(b, y.income_stmt, y.balance_sheet, y.dividends)
             e = y.earnings_estimate["avg"].dropna()
             info = y.info
             cy = date.today().year
@@ -133,6 +189,10 @@ def official():
             if have:  # laba berjalan hanya diganti saat laporan baru terbit
                 p = rep["amounts"]["profit"]
                 b["ytd"] = {"net": p[0], "yoy": p[0] / p[1] - 1, "period": rep["period"]}
+            own = rep.get("owners", {})
+            if own.get("net"):
+                add_quarter(b, rep["period"], {"net": round(own["net"][0], 3), "nii": round(own["nii"][0], 3) if own.get("nii") else None, "loans": round(rep["amounts"]["loans"][0], 1),
+                                               **{k: round(rep["now"][k], 4) for k in ("npl", "nim", "car", "ldr", "casa") if k in rep["now"]}, "src": "resmi", "url": hit[0]})
             b["official"] = {**rep, "url": hit[0], "fetched": str(date.today()), "crosschecked": net is not None}
             model.save("banks.json", banks)
             note("report_" + t, True, f"Laporan {rep['period']} dibaca dan lolos pemeriksaan.")

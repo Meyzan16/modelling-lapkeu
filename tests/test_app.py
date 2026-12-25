@@ -1,3 +1,4 @@
+import copy
 import shutil
 from datetime import date
 from types import SimpleNamespace as NS
@@ -295,3 +296,69 @@ def test_false_spikes_are_removed_but_trend_stays():
     dirty[[50, 51, 200]] *= .96
     assert (market.clean(dirty) / s - 1).abs().max() < .003
     pd.testing.assert_series_equal(market.clean(s), s)
+
+
+def test_assumptions_come_from_history():
+    for b in model.load("banks.json")["banks"].values():
+        f = model.fixed(b)
+        assert model.LONG_GROWTH - .03 < f["growth"] < .15 and 0 < f["coc_cycle"] < .04 and 0 <= f["payout"] <= 1
+        b["annual"]["2025"]["loans"] *= 1.2
+        assert model.fixed(b)["growth"] > f["growth"]
+
+
+def test_timeline_starts_in_2021_without_duplicate_years():
+    for b in model.overview()["banks"]:
+        t = b["timeline"]
+        assert [r["year"] for r in t] == list(range(2021, 2021 + len(t)))
+        assert [r["kind"] for r in t].count("12 bulan") == 1 and t[0]["kind"] == "aktual" and t[-1]["kind"] == "proyeksi"
+
+
+def test_new_fiscal_year_is_added_once():
+    b = model.load("banks.json")["banks"]["BBCA"]
+    old, cols = b["annual"]["2025"], pd.to_datetime(["2026-12-31", "2025-12-31"])
+    inc = pd.DataFrame([[60e12, old["net"] * 1e12]], index=["Net Income"], columns=cols)
+    bal = pd.DataFrame([[300e12, 280e12], [1100e12, 1000e12]], index=["Stockholders Equity", "Net Loan"], columns=cols)
+    div = pd.Series([50.0, 290.0], index=pd.to_datetime(["2026-12-10", "2027-03-20"]))
+    for _ in range(2):
+        autopilot.apply_annual(b, inc, bal, div)
+    n = b["annual"]["2026"]
+    assert n["net"] == 60 and n["dps"] == 340 and n["loans"] == pytest.approx(old["loans"] * 1.1, abs=.01)
+    assert b["annual"]["2025"] == old and len(b["annual"]) == 6
+
+
+def test_quarterly_archive_only_grows():
+    b = {"quarters": {"2026-03": {"net": 5.0, "nii": None, "loans": None, "src": "berita", "url": "a"}}}
+    autopilot.add_quarter(b, "2026-03", {"net": 5.1, "nii": 9.0, "loans": 100.0, "src": "resmi", "url": "b"})
+    assert b["quarters"]["2026-03"] == {"net": 5.1, "nii": 9.0, "loans": 100.0, "src": "resmi", "url": "b"}
+    autopilot.add_quarter(b, "2026-03", {"net": 7.0, "nii": 8.0, "loans": None, "npl": .02, "src": "yahoo", "url": "c"})
+    assert b["quarters"]["2026-03"]["net"] == 5.1 and b["quarters"]["2026-03"]["src"] == "resmi" and b["quarters"]["2026-03"]["npl"] == .02
+
+
+def test_new_quarter_from_yahoo_is_added_to_the_archive():
+    import pandas as pd
+    b = copy.deepcopy(model.load("banks.json")["banks"]["BBNI"])
+    before = copy.deepcopy(b["quarters"])
+    last = b["quarters"]["2026-09"]["net"]
+    income = pd.DataFrame({pd.Timestamp("2026-12-31"): [5.5e12], pd.Timestamp("2027-03-31"): [5.8e12], pd.Timestamp("2026-09-30"): [99e12]}, index=["Net Income"])
+    autopilot.apply_quarters(b, income, "https://x")
+    assert b["quarters"]["2026-12"]["net"] == pytest.approx(last + 5.5, abs=.001)
+    assert b["quarters"]["2027-03"]["net"] == 5.8
+    assert all(b["quarters"][p] == r for p, r in before.items())
+
+
+def test_quarters_are_complete_and_consistent():
+    for t, b in model.load("banks.json")["banks"].items():
+        rows = model.quarters(b)
+        assert [r["period"] for r in rows][:1] == ["2021-03"] and all(r["net"] and r["net"] > 0 for r in rows), t
+        for y in b["annual"]:
+            total = sum(r["net"] for r in rows if r["period"].startswith(y))
+            assert total == pytest.approx(b["annual"][y]["net"], abs=.01), (t, y)
+        for p, r in b["quarters"].items():
+            assert r["url"].startswith("https://"), (t, p)
+
+
+def test_owner_profit_is_net_income_not_comprehensive():
+    text = """PARENT ENTITY 28,000,000 23,000,000 30,410,000 24,460,000
+    NON CONTROLLING INTEREST 2,000,000 1,900,000
+    PARENT ENTITY 25,000,000 24,000,000 27,088,000 26,543,000"""
+    assert reports.owners(text, False)["net"] == [30.41, 24.46]

@@ -57,6 +57,8 @@ Setelah login, agen berjalan sendiri sesuai jadwal di atas dan pemakaiannya dita
 
 - **Skor kualitas (0–100)**: tujuh komponen berbobot, tanpa harga saham dan tanpa aliran asing. Ambang ada di `SCALES` di `app/model.py`.
 - **Janji manajemen**: target dan visi dibandingkan dengan realisasi. "Melenceng" juga berlaku bila target hanya tercapai setelah dipangkas. Tidak mengubah skor secara otomatis; agen mempertimbangkannya di nilai manajemen.
+- **Riwayat dan asumsi otomatis**: laporan tahunan 2021–2025 ada di `annual` pada `app/data/banks.json` dan bertambah sendiri tiap tahun buku. Pertumbuhan kredit awal = titik tengah antara rata-rata riwayat dan 7%. Biaya kredit jangka panjang = rata-rata pencadangan ÷ kredit. Porsi dividen = dividen ÷ laba tiga tahun terakhir. Tahun bertanda * di grafik adalah 12 bulan terakhir.
+- **Arsip kuartal**: `quarters` di `app/data/banks.json` menyimpan 23 kuartal per bank sejak K1 2021, sebagai jumlah sejak Januari, lengkap dengan jenis sumber dan tautannya. Kuartal baru ditambahkan otomatis. Baris lama hanya dilengkapi, atau diganti oleh sumber yang lebih kuat (laporan resmi mengalahkan pemberitaan). Data yang belum punya sumber dibiarkan kosong.
 - **Proyeksi**: kredit tumbuh, lalu margin, biaya kredit, dan efisiensi menentukan laba. Bila CAR turun ke bawah 17%, dividen dipangkas.
 - **Nilai model**: metode residual income. Modal sekarang ditambah laba di atas biaya modal.
 - **Nilai intrinsik**: nilai tengah dari tiga metode (residual income, dividen/DDM, dan PBV wajar). Kisarannya dari skenario pesimis sampai optimis. PER bank lain hanya pembanding.

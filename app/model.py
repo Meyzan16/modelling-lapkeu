@@ -53,6 +53,57 @@ def ldr_score(ldr):
     return float(np.clip(1 - gap / 0.16 if ldr > 0.92 else 1 - gap / 0.20, 0, 1) * 100)
 
 
+def fixed(b):
+    """Tiga asumsi awal yang dihitung dari laporan tahunan, tanpa angka yang diisi tangan."""
+    a = b["annual"]
+    ys = sorted(a)[-5:]
+    cagr = (a[ys[-1]]["loans"] / a[ys[0]]["loans"]) ** (1 / (len(ys) - 1)) - 1
+    coc = [a[y]["prov"] / a[y]["loans"] for y in ys if a[y]["prov"] is not None]
+    paid = [y for y in ys if a[y]["dps"] is not None][-3:]
+    payout = sum(a[y]["dps"] for y in paid) * b["shares"] / 1000 / sum(a[y]["net"] for y in paid)
+    # Pertumbuhan tinggi jarang bertahan, jadi titik awalnya di tengah antara riwayat dan jangka panjang.
+    return {"growth": (cagr + LONG_GROWTH) / 2, "coc_cycle": sum(coc) / len(coc), "payout": float(np.clip(payout, 0, 1)),
+            "loan_cagr": cagr, "years": [ys[0], ys[-1]], "coc_years": len(coc), "payout_years": [paid[0], paid[-1]]}
+
+
+def past(b):
+    """Riwayat tahunan untuk disambung dengan proyeksi. EPS memakai jumlah saham sekarang agar sebanding."""
+    rows, prev = [], None
+    for y in sorted(b["annual"]):
+        v = b["annual"][y]
+        rows.append({"year": int(y), "net": v["net"], "growth": v["net"] / prev["net"] - 1 if prev else None, "eps": v["net"] / b["shares"] * 1000,
+                     "dps": v["dps"], "loans": v["loans"], "equity": v["equity"], "coc": v["prov"] / v["loans"] if v["prov"] is not None else None,
+                     "roe": v["net"] / ((v["equity"] + prev["equity"]) / 2) if prev else v["net"] / v["equity"]})
+        prev = v
+    return rows
+
+
+def quarters(b):
+    """Riwayat per kuartal. Laporan berisi jumlah sejak Januari, jadi laba satu kuartal adalah selisih dengan periode sebelumnya."""
+    q, rows = b.get("quarters", {}), []
+    single = {}
+    for p, r in q.items():
+        before = {"net": 0, "nii": 0} if p[5:] == "03" else q.get(f"{p[:5]}{int(p[5:]) - 3:02d}", {})
+        single[p] = {k: r[k] - before[k] if r.get(k) is not None and before.get(k) is not None else None for k in ("net", "nii")}
+    grow = lambda a, c: a / c - 1 if a is not None and c else None
+    for p, r in q.items():
+        y, m = int(p[:4]), int(p[5:])
+        last = f"{y - 1}-{m:02d}"
+        prev = f"{y}-{m - 3:02d}" if m > 3 else f"{y - 1}-12"
+        rows.append({**r, "period": p, "q": f"K{m // 3} {y}", "ytd": r["net"], **single[p], "qoq": grow(single[p]["net"], single.get(prev, {}).get("net")),
+                     "yoy": grow(single[p]["net"], single.get(last, {}).get("net")), "loans_yoy": grow(r.get("loans"), q.get(last, {}).get("loans"))})
+    return rows
+
+
+def timeline(b, path):
+    """Satu garis waktu: laporan tahunan, 12 bulan terakhir, lalu proyeksi. `kind` membedakan fakta dari perkiraan."""
+    per, y0 = (lambda v: v / b["shares"] * 1000), base_year(b)
+    now = {"year": y0, "kind": "12 bulan", "net": b["ttm"]["net"], "eps": per(b["ttm"]["net"]), "dps": None, "loans": b["loans"], "equity": b["equity"],
+           "roe": b["ttm"]["net"] / b["equity"], "coc": b["metrics"]["coc"]}
+    return [{**r, "kind": "aktual"} for r in past(b) if r["year"] < y0] + [now] + \
+           [{"year": p["year"], "kind": "proyeksi", "net": p["net"], "eps": per(p["net"]), "dps": per(p["dividend"]), "loans": p["loans"], "equity": p["equity"], "roe": p["roe"], "coc": None} for p in path]
+
+
 def ratios(b, macro):
     m = b["metrics"]
     mcap = b["price"] * b["shares"] / 1000
@@ -62,7 +113,7 @@ def ratios(b, macro):
     years = sorted(b["history"])
     first, last = b["history"][years[0]][0], b["history"][years[-1]][0]
     return {**m, "roe": b["ttm"]["net"] / b["equity"], "per": mcap / b["ttm"]["net"], "pbv": pbv, "mcap": mcap,
-            "ke": ke, "implied_roe": g + pbv * (ke - g), "payout": b["payout"], "risk_margin": m["nim"] - m["coc"],
+            "ke": ke, "implied_roe": g + pbv * (ke - g), "payout": fixed(b)["payout"], "risk_margin": m["nim"] - m["coc"],
             "cagr": (last / first) ** (1 / (len(years) - 1)) - 1}
 
 
@@ -82,9 +133,9 @@ def score(r, qual):
 
 
 def defaults(b, scenario="dasar"):
-    s = SCENARIOS[scenario]
-    return {"growth": b["growth"] + s["growth"], "nim_change": s["nim"] * b["ttm"]["nii"] / b["assets"], "coc": b["coc_cycle"] * s["coc_mult"],
-            "efficiency": s["eff"], "payout": b["payout"]}
+    s, f = SCENARIOS[scenario], fixed(b)
+    return {"growth": f["growth"] + s["growth"], "nim_change": s["nim"] * b["ttm"]["nii"] / b["assets"], "coc": f["coc_cycle"] * s["coc_mult"],
+            "efficiency": s["eff"], "payout": f["payout"]}
 
 
 def base_year(b):
@@ -181,7 +232,7 @@ def project(ticker, scenario="dasar", years=10, overrides=None, banks=None, exit
     per_now = b["price"] * b["shares"] / 1000 / net0
     inv = investor(b, macro, clean, mpath, exit_per or per_now * EXIT[scenario], rng)
     return {"investor": inv, "consensus": b.get("consensus"), "ticker": ticker, "scenario": scenario, "years": years, "assumptions": {k: float(v) for k, v in a.items()},
-            "base": {"net": net0, "price": b["price"], "year": base_year(b)}, "path": clean, "fan": fan, "value": float(value),
+            "base": {"net": net0, "price": b["price"], "year": base_year(b)}, "timeline": timeline(b, clean), "fixed": fixed(b), "past_src": b.get("annual_src"), "path": clean, "fan": fan, "value": float(value),
             "value_range": [float(v) for v in np.percentile(mval, [10, 50, 90])],
             "cagr": float((clean[-1]["net"] / net0) ** (1 / years) - 1) if clean[-1]["net"] > 0 else None,
             "profit_down_prob": float(np.mean(mpath[-1]["net"] < net0)),
@@ -224,10 +275,11 @@ def overview(banks=None):
     for t in TICKERS:
         b = banks["banks"][t]
         r = ratios(b, banks["macro"])
-        vals = {s: project(t, s, 10, banks=banks)["value"] for s in SCENARIOS}
+        runs = {s: project(t, s, 10, banks=banks) for s in SCENARIOS}
+        vals, base = {s: p["value"] for s, p in runs.items()}, runs["dasar"]
         rows.append({"ticker": t, **{k: b[k] for k in ("name", "short", "owner", "price", "history", "notes", "ytd", "ttm")},
                      "ratios": r, "score": score(r, qual[t]), "qual": qual[t], "values": vals, "engine": engine(b),
-                     "lights": lights(b, r, qual[t]), "official": b.get("official"), "consensus": b.get("consensus")})
+                     "lights": lights(b, r, qual[t]), "official": b.get("official"), "consensus": b.get("consensus"), "timeline": base["timeline"], "payout": fixed(b)["payout"], "past_src": b.get("annual_src"), "quarters": quarters(b)})
     return {"as_of": banks["as_of"], "macro": banks["macro"], "banks": rows, "foreign": banks["foreign_ytd"],
             "glossary": load("glossary.json"), "weights": WEIGHTS}
 

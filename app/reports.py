@@ -27,6 +27,7 @@ ITEMS = {"loans": r"\b9\.\s+(?:Loans|Kredit dan pembiayaan yang diberikan)", "gi
          "impairment": r"\b10\.\s+(?:Impairment (?:for|loss \(reversal\) on) (?:/f_i|fi)nancial assets|Beban \(pemulihan\) kerugian penurunan nilai aset keuangan \(impairment\s*\))",
          "staff": r"\b12\.\s+(?:Salaries and employee bene(?:/f_i|fi)ts|Beban tenaga kerja)",
          "profit": r"(?:PROFIT \(LOSS\) CURRENT PERIOD(?!\s+BEFORE)|LABA \(RUGI\) BERSIH PERIODE BERJALAN)"}
+NII = r"(?:Net Interest Income(?: and Sharia Income)? \(Expenses\)|Pendapatan \(Beban\) Bunga Bersih(?:/Imbal Hasil Bersih)?)"
 RANGES = {"nim": (.01, .15), "npl": (0, .15), "coc": (0, .12), "car": (.08, .6), "ldr": (.4, 1.5), "casa": (.1, 1), "cir": (.1, 1), "bopo": (.2, 1.3), "roe": (-.2, .5)}
 
 
@@ -108,6 +109,25 @@ def _num(s, id_style):
     return -float(s) if neg else float(s)
 
 
+def owners(text, idn, profit=None):
+    """Laba untuk pemilik bank (tanpa bagian nonpengendali) dan bunga bersih, konsolidasi, sejak Januari: [tahun ini, tahun lalu]."""
+    two, four, out = r"\s+" + NUM + r"\s+" + NUM, (r"\s+" + NUM) * 4, {}
+    val = lambda m, i, j: [_num(m[k], idn) / 1e6 for k in (i, j)]
+    # Hanya kemunculan pertama: yang kedua adalah laba komprehensif, bukan laba bersih.
+    head = re.search(r"(?m)(?:^\s*(?:PEMILIK|-\s*Parent company)|\bPARENT ENTITY)(?=\s+\(?-?\d)", text)
+    if head and (m := re.compile(four).match(text, head.end())):
+        out["net"] = val(m, 3, 4)
+    elif profit and (m := re.search(r"(?im)^(?!\s*1\.3).*?\bnon.controlling interest" + two + r"(?=\s|$)", text)):
+        out["net"] = [p - v for p, v in zip(profit, val(m, 1, 2))]
+    if out.get("net") and profit and not all(.8 <= n / p <= 1.03 for n, p in zip(out["net"], profit)):
+        del out["net"]  # selisihnya hanya bagian nonpengendali, jadi harus kecil
+    if m := re.search(NII + four, text):
+        out["nii"] = val(m, 3, 4)
+    elif (a := re.search(r"1\.\s+Interest and Sharia Income" + four, text)) and (c := re.search(r"2\.\s+Interest and Sharia Expenses" + four, text)):
+        out["nii"] = [x - y for x, y in zip(val(a, 3, 4), val(c, 3, 4))]
+    return out
+
+
 def parse(raw):
     if not raw.startswith(b"%PDF"):
         raise ReportError("Berkas dari situs bank bukan PDF.")
@@ -135,6 +155,7 @@ def parse(raw):
                 out["page"][k] = i + 1
                 break
     out["amounts"] = amt
+    out["owners"] = owners(text, idn, amt.get("profit"))
     if all(k in amt for k in ("giro", "savings", "time")):
         for j, side in enumerate(("now", "prev_year_end")):
             cheap = amt["giro"][j] + amt["savings"][j]

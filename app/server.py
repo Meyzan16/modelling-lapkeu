@@ -82,7 +82,7 @@ def value():
 def economy():
     m = market.macro()
     return {"facts": market.facts(m), "sources": {k: {"name": v[0], "source": v[1], "url": v[2], **{x: m[k].get(x) for x in ("ok", "fetched", "data")}} for k, v in market.SOURCES.items() if k in m},
-            "moves": {k: market.moves(k) for k in market.LIVE}, "series": {k: market.series(k)[-756:] for k in ("usdidr", "dxy", "ust10")},
+            "moves": {k: market.moves(k) for k in market.LIVE}, "series": {k: market.series(k)[-756:][::-1][::3][::-1] for k in market.LIVE},
             "rate_impact": valuation.rate_impact()}
 
 
