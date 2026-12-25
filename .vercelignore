@@ -1,0 +1,11 @@
+.venv
+.env
+.claude
+.git
+tests
+.pytest_cache
+__pycache__
+Jalankan.bat
+.vercel
+app/data/status.json
+*.tmp
