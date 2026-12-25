@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"telaah-bank","runtimeExecutable":".venv/Scripts/python.exe","runtimeArgs":["-m","app.server"],"port":8765}]}
