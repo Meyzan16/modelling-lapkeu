@@ -1,0 +1,356 @@
+{
+ "BBCA": {
+  "origin": "Catatan awal dari sumber publik",
+  "date": "2026-12-24",
+  "vision": "Menjadi bank pilihan utama yang menjadi pilar penting perekonomian Indonesia.",
+  "mission": "Membangun pusat keunggulan di penyelesaian pembayaran dan solusi keuangan.",
+  "vision_check": "Sejalan dengan angka: 84,8% simpanan berupa dana murah, tanda nasabah memakai BCA sebagai bank transaksi harian.",
+  "scores": {
+   "moat": 9,
+   "management": 9,
+   "strategy": 8
+  },
+  "moat": "Jaringan transaksi menghasilkan dana murah yang sulit ditiru, sehingga NIM naik saat bank lain tertekan.",
+  "drivers": [
+   "Kredit tumbuh sekitar 12% per September, target 2026 dinaikkan ke 10–11%",
+   "CAR 27,5% memberi ruang tumbuh atau menaikkan dividen"
+  ],
+  "risks": [
+   "Laba sembilan bulan hanya naik 4,2%, sementara harga sudah menuntut ROE tinggi",
+   "Arus keluar asing terbesar di antara lima bank"
+  ],
+  "bear": "Laba tumbuh satu digit rendah terlalu lama, lalu PBV turun mendekati bank BUMN.",
+  "sources": [
+   [
+    "Visi misi BCA",
+    "https://www.bca.co.id/id/tentang-bca/korporasi/visi-misi"
+   ],
+   [
+    "Laba 9 bulan 2026",
+    "https://keuangan.kontan.co.id/news/bca-catat-laba-bersih-rp-452-triliun-pada-kuartal-iii-2026"
+   ],
+   [
+    "NIM dan CoC",
+    "https://snips.stockbit.com/snips-terbaru/-bbca-laba-bersih-9m26-tumbuh-4-yoy-tren-nim-kontras-dibanding-big-banks-lain"
+   ],
+   [
+    "Dana murah",
+    "https://infobanknews.com/adu-kuat-dana-murah-bmri-bbri-bbni-dan-bbca-siapa-terbesar"
+   ]
+  ],
+  "promises": [
+   {
+    "topic": "Margin bunga (NIM)",
+    "said": "5,4–5,6% untuk 2026",
+    "actual": "5,6% di kuartal III",
+    "status": "sesuai",
+    "why": "Berada di batas atas target, saat bank besar lain memangkas targetnya.",
+    "url": "https://snips.stockbit.com/snips-terbaru/-bbca-laba-bersih-9m26-tumbuh-4-yoy-tren-nim-kontras-dibanding-big-banks-lain"
+   },
+   {
+    "topic": "Biaya kredit",
+    "said": "0,4–0,5% untuk 2026",
+    "actual": "0,4% di kuartal III",
+    "status": "sesuai",
+    "why": "Tidak ada tanda kualitas kredit dikorbankan demi pertumbuhan.",
+    "url": "https://snips.stockbit.com/snips-terbaru/-bbca-laba-bersih-9m26-tumbuh-4-yoy-tren-nim-kontras-dibanding-big-banks-lain"
+   },
+   {
+    "topic": "Pertumbuhan kredit",
+    "said": "8–10%, lalu dinaikkan ke 10–11%",
+    "actual": "Sekitar 12% per September",
+    "status": "sesuai",
+    "why": "Melampaui target dengan biaya kredit yang tetap rendah.",
+    "url": "https://snips.stockbit.com/snips-terbaru/-bbca-laba-bersih-9m26-tumbuh-4-yoy-tren-nim-kontras-dibanding-big-banks-lain"
+   },
+   {
+    "topic": "Visi: bank pilihan utama",
+    "said": "Pusat keunggulan pembayaran",
+    "actual": "84,8% simpanan adalah dana murah",
+    "status": "sesuai",
+    "why": "Nasabah memang memakai BCA untuk transaksi harian.",
+    "url": "https://infobanknews.com/adu-kuat-dana-murah-bmri-bbri-bbni-dan-bbca-siapa-terbesar"
+   }
+  ]
+ },
+ "BBRI": {
+  "origin": "Catatan awal dari sumber publik",
+  "date": "2026-12-24",
+  "vision": "Menjadi The Most Valuable Banking Group di Asia Tenggara dan Champion of Financial Inclusion.",
+  "mission": "Belum ditemukan di sumber yang dibaca.",
+  "vision_check": "Inklusi keuangan terlihat di NIM tinggi, tetapi biaya kredit sekitar 3% menunjukkan harga dari melayani usaha mikro.",
+  "scores": {
+   "moat": 8,
+   "management": 7,
+   "strategy": 7
+  },
+  "moat": "Jangkauan ke nasabah mikro di seluruh Indonesia yang mahal untuk ditiru.",
+  "drivers": [
+   "Biaya kredit turun dari 3,35% (akhir 2025) ke 2,84%",
+   "CASA naik ke sekitar 70% dari simpanan"
+  ],
+  "risks": [
+   "Kredit mikro paling cepat memburuk saat ekonomi melemah",
+   "NII kuartal III turun dibanding kuartal II",
+   "Penugasan pemerintah lewat bank BUMN"
+  ],
+  "bear": "Biaya kredit kembali di atas 3% bersamaan dengan margin yang turun.",
+  "sources": [
+   [
+    "Laba 9 bulan 2026",
+    "https://www.cnbcindonesia.com/market/20261109060755-17-783346/laba-bri--bbri--naik-168-di-kuartal-iii-jadi-rp4816-triliun"
+   ],
+   [
+    "NPL, NIM, LDR",
+    "https://stockwatch.id/laba-bersih-konsolidasi-bri-melonjak-168-jadi-rp482-triliun-per-kuartal-iii-2026/"
+   ],
+   [
+    "Biaya kredit",
+    "https://www.rikopedia.com/2026/11/bbri-cetak-laba-9m26-rp4768-t-169.html"
+   ],
+   [
+    "CAR bank besar",
+    "https://keuangan.kontan.co.id/news/rasio-permodalan-bank-besar-menyusut-begini-prospeknya-hingga-akhir-2026"
+   ]
+  ],
+  "promises": [
+   {
+    "topic": "Margin bunga (NIM)",
+    "said": "7,4–7,8% untuk 2026 (konsolidasi)",
+    "actual": "7,4%, turun dari 7,7% di semester I",
+    "status": "waspada",
+    "why": "Tepat di batas bawah. Sedikit penurunan lagi sudah meleset.",
+    "url": "https://www.suara.com/bri/2026/12/13/101000/suku-bunga-dan-margin-tertekan-ini-strategi-manajemen-bri-hadapi-akhir-2026"
+   },
+   {
+    "topic": "Pertumbuhan kredit",
+    "said": "7–9% untuk 2026 (tanggal target tidak jelas)",
+    "actual": "14,5% per September",
+    "status": "waspada",
+    "why": "Jauh lebih cepat dari rencana. Kualitas kredit baru ini belum teruji.",
+    "url": "https://stockwatch.id/laba-bersih-konsolidasi-bri-melonjak-168-jadi-rp482-triliun-per-kuartal-iii-2026/"
+   },
+   {
+    "topic": "Visi: grup perbankan paling bernilai di Asia Tenggara",
+    "said": "Menjadi yang paling bernilai",
+    "actual": "Nilai pasar sekitar Rp451 T, BCA Rp731 T",
+    "status": "melenceng",
+    "why": "Belum menjadi yang paling bernilai di Indonesia, apalagi di kawasan.",
+    "url": "https://finance.yahoo.com/quote/BBRI.JK/"
+   }
+  ]
+ },
+ "BMRI": {
+  "origin": "Catatan awal dari sumber publik",
+  "date": "2026-12-24",
+  "vision": "Menjadi institusi keuangan terbaik di Asia Tenggara.",
+  "mission": "Menyediakan solusi keuangan terintegrasi lewat ekosistem yang menghubungkan segmen wholesale dan ritel.",
+  "vision_check": "Kredit korporasi tumbuh 22%, jauh di atas ekosistem ritel turunannya yang 9%. Sisi ritel masih harus mengejar.",
+  "scores": {
+   "moat": 8,
+   "management": 8,
+   "strategy": 8
+  },
+  "moat": "Hubungan dengan korporasi besar beserta rantai pemasok dan karyawannya.",
+  "drivers": [
+   "NPL terendah, 0,98%",
+   "CIR membaik ke 36,1% dari 43,1%"
+  ],
+  "risks": [
+   "NIM kuartal III turun ke 3,87%",
+   "CAR 18,4%, paling tipis di antara lima bank",
+   "Kredit terkonsentrasi di korporasi"
+  ],
+  "bear": "Margin terus turun, dan modal yang tipis memaksa bank memilih antara tumbuh dan membayar dividen.",
+  "sources": [
+   [
+    "Visi misi Mandiri",
+    "https://www.bankmandiri.co.id/en/visi-misi"
+   ],
+   [
+    "Rasio 9 bulan 2026",
+    "https://recursivegains.com/analysis/bmri/2026-09/"
+   ],
+   [
+    "Laba dan kredit",
+    "https://www.cnbcindonesia.com/market/20261023215805-17-779066/neraca-sehat-kinerja-solid-bmri-catat-laba-rp-455-t-di-kuartal-iii"
+   ]
+  ],
+  "promises": [
+   {
+    "topic": "Margin bunga (NIM)",
+    "said": "4,6–4,8%, dipangkas ke 4,5–4,7%, lalu 4,3–4,5%",
+    "actual": "4,43% (konsolidasi, sembilan bulan)",
+    "status": "melenceng",
+    "why": "Masuk target terbaru, tetapi meleset dari janji awal tahun. Target dipangkas dua kali.",
+    "url": "https://cdn.miraeasset.co.id/prd-strapi-v2/261026_Mirae_Asset_Sekuritas_Indonesia_BMRI_3_Q26_c78cf1cea2.pdf"
+   },
+   {
+    "topic": "Biaya kredit",
+    "said": "0,6–0,8% untuk 2026",
+    "actual": "0,55–0,63% per September",
+    "status": "sesuai",
+    "why": "Di batas bawah target atau lebih baik, tergantung sumber.",
+    "url": "https://www.rikopedia.com/2026/10/laba-bmri-tembus-rp455-t-valuasi-cuma.html"
+   },
+   {
+    "topic": "Modal (CAR)",
+    "said": "18–19% pada akhir 2026",
+    "actual": "18,4% per September",
+    "status": "sesuai",
+    "why": "Masih di dalam target, tetapi ruangnya sempit.",
+    "url": "https://www.mediakompeten.co.id/bank-mandiri-targetkan-car-2026"
+   },
+   {
+    "topic": "Misi: menghubungkan wholesale dan ritel",
+    "said": "Ekosistem terintegrasi",
+    "actual": "Kredit korporasi naik 22%, ekosistem turunannya 9%",
+    "status": "waspada",
+    "why": "Pertumbuhan masih datang dari korporasi, belum dari ritel seperti misinya.",
+    "url": "https://www.cnbcindonesia.com/market/20261023215805-17-779066/neraca-sehat-kinerja-solid-bmri-catat-laba-rp-455-t-di-kuartal-iii"
+   }
+  ]
+ },
+ "BBNI": {
+  "origin": "Catatan awal dari sumber publik",
+  "date": "2026-12-24",
+  "vision": "Menjadi institusi keuangan global yang tepercaya dan inovatif, dengan kinerja berkelanjutan.",
+  "mission": "Belum ditemukan di sumber yang dibaca.",
+  "vision_check": "Kredit melonjak 22,2%, tetapi laba hanya naik 6,6%. Ekspansi belum sepenuhnya menjadi keuntungan.",
+  "scores": {
+   "moat": 6,
+   "management": 7,
+   "strategy": 6
+  },
+  "moat": "Jaringan luar negeri dan bisnis korporasi, tetapi pembedanya lebih lemah dari BCA dan Mandiri.",
+  "drivers": [
+   "CASA tumbuh 19,6%",
+   "Program transformasi jaringan sejak Juli 2026"
+  ],
+  "risks": [
+   "Biaya dana naik ke 3,2% pada kuartal III",
+   "Biaya operasional naik 12%",
+   "Pertumbuhan kredit sangat cepat bisa menjadi kredit macet beberapa tahun lagi"
+  ],
+  "bear": "Kredit yang disalurkan cepat pada 2026 memburuk, sementara ROE sudah di bawah biaya modal.",
+  "sources": [
+   [
+    "Visi misi BNI",
+    "https://bni.co.id/en-us/company/about-bni/vision-mission"
+   ],
+   [
+    "Rasio 9 bulan 2026",
+    "https://investortrust.id/financial/120577/bni-bbni-catat-ppop-rp-27-5-triliun-di-kuartal-iii-2026-tertinggi-sepanjang-sejarah"
+   ],
+   [
+    "NIM dan biaya dana",
+    "https://snips.stockbit.com/stockbit-research/bbni-laba-bersih-9m26-7-yoy-sejalan-ekspektasi-tekanan-nim-jadi-sorotan"
+   ]
+  ],
+  "promises": [
+   {
+    "topic": "Margin bunga (NIM)",
+    "said": "3,5–3,8%, lalu dipangkas ke 3,3–3,5%",
+    "actual": "3,5% sembilan bulan, 3,3% di kuartal III",
+    "status": "melenceng",
+    "why": "Target awal dipangkas, dan kuartal III sudah di batas bawah target baru.",
+    "url": "https://keuangan.kontan.co.id/news/margin-laba-bersih-bank-besar-tertekan-likuiditas-bmri-dan-bbni-pangkas-target-2026"
+   },
+   {
+    "topic": "Pertumbuhan kredit",
+    "said": "8–10%, lalu dinaikkan ke 10–13%",
+    "actual": "22,2% per September",
+    "status": "melenceng",
+    "why": "Hampir dua kali batas atas target, sementara laba hanya naik 6,6%.",
+    "url": "https://www.cnbcindonesia.com/market/20261027085555-17-779719/bni--bbni--cetak-laba-rp161-t-di-kuartal-iii-2026"
+   },
+   {
+    "topic": "Biaya kredit",
+    "said": "Target 2026, angka kisaran belum ditemukan",
+    "actual": "Sekitar 1%, di batas bawah target",
+    "status": "sesuai",
+    "why": "Kualitas aset stabil sejauh ini.",
+    "url": "https://snips.stockbit.com/stockbit-research/bbni-laba-bersih-9m26-7-yoy-sejalan-ekspektasi-tekanan-nim-jadi-sorotan"
+   },
+   {
+    "topic": "NIM kuartal IV",
+    "said": "Naik tipis dari 3,3%",
+    "actual": "Laporan belum terbit",
+    "status": "belum",
+    "why": "Cek saat laporan setahun penuh keluar.",
+    "url": "https://snips.stockbit.com/stockbit-research/bbni-laba-bersih-9m26-7-yoy-sejalan-ekspektasi-tekanan-nim-jadi-sorotan"
+   }
+  ]
+ },
+ "BBTN": {
+  "origin": "Catatan awal dari sumber publik",
+  "date": "2026-12-24",
+  "vision": "Menjadi Mitra Utama dalam Pemberdayaan Finansial Keluarga Indonesia (2025–2029).",
+  "mission": "Belum ditemukan di sumber yang dibaca.",
+  "vision_check": "Arah Beyond Mortgage masuk akal dan CASA naik ke 50,7%, tetapi pendanaan masih paling mahal di antara lima bank.",
+  "scores": {
+   "moat": 5,
+   "management": 6,
+   "strategy": 6
+  },
+  "moat": "Spesialis KPR, termasuk rumah subsidi. Kuat di ceruknya, tetapi margin tipis.",
+  "drivers": [
+   "NPL membaik 51 basis poin ke 2,9%",
+   "Porsi CASA naik dari 47,2% ke 50,7%"
+  ],
+  "risks": [
+   "Laba kuartal III turun 68% dari kuartal II, menjadi Rp420 miliar",
+   "LDR 97,9% membuat likuiditas ketat",
+   "Paling sensitif terhadap kenaikan suku bunga"
+  ],
+  "bear": "Suku bunga tinggi bertahan, sehingga biaya dana memakan margin KPR berbunga tetap.",
+  "sources": [
+   [
+    "Visi 2025–2029",
+    "https://www.liputan6.com/saham/read/6299127/jurus-ekspansi-btn-kebut-transformasi-bisnis"
+   ],
+   [
+    "Laba kuartal III",
+    "https://keuangan.kontan.co.id/news/laba-btn-tertekan-biaya-dana-analis-masih-rekomendasikan-buy-saham-bbtn"
+   ],
+   [
+    "Laba 9 bulan 2026",
+    "https://ekonomi.republika.co.id/berita/tor86l490/kinerja-btn-menguat-laba-bersih-kuartal-iii-2026-tumbuh-226-persen"
+   ]
+  ],
+  "promises": [
+   {
+    "topic": "Margin bunga (NIM)",
+    "said": "Dipangkas ke 3,2–3,3%",
+    "actual": "3,1% di kuartal III",
+    "status": "melenceng",
+    "why": "Kuartal terakhir sudah di bawah target yang baru saja dipangkas.",
+    "url": "https://keuangan.kontan.co.id/news/laba-btn-tertekan-biaya-dana-analis-masih-rekomendasikan-buy-saham-bbtn"
+   },
+   {
+    "topic": "Biaya kredit",
+    "said": "1,0–1,2% untuk 2026",
+    "actual": "1,4% di kuartal III, 1,0% sembilan bulan",
+    "status": "waspada",
+    "why": "Rata-rata masih aman, tetapi kuartal terakhir melewati batas atas.",
+    "url": "https://keuangan.kontan.co.id/news/laba-btn-tertekan-biaya-dana-analis-masih-rekomendasikan-buy-saham-bbtn"
+   },
+   {
+    "topic": "Pertumbuhan simpanan",
+    "said": "7–9%, lalu dipangkas ke 3–5%",
+    "actual": "4%",
+    "status": "melenceng",
+    "why": "Janji awal tidak tercapai. Kredit tumbuh 15%, jauh lebih cepat dari simpanan.",
+    "url": "https://keuangan.kontan.co.id/news/laba-btn-tertekan-biaya-dana-analis-masih-rekomendasikan-buy-saham-bbtn"
+   },
+   {
+    "topic": "NPL",
+    "said": "Di bawah 3%",
+    "actual": "2,9%",
+    "status": "sesuai",
+    "why": "Tercapai tipis. NPL korporasi naik ke 0,5% dari 0,1%.",
+    "url": "https://keuangan.kontan.co.id/news/btn-raup-laba-rp-282-triliun-kuartal-iii-2026-target-penyaluran-kredit-direvisi"
+   }
+  ]
+ }
+}

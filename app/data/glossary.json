@@ -1,0 +1,775 @@
+[
+ {
+  "id": "roe",
+  "name": "ROE",
+  "full": "Return on Equity",
+  "group": "Laba",
+  "def": "Laba yang dihasilkan dari setiap rupiah modal pemegang saham.",
+  "formula": "Laba bersih 12 bulan ÷ ekuitas",
+  "read": "Makin tinggi makin baik. Bandingkan dengan biaya modal: di bawahnya, bank tumbuh tanpa menambah nilai.",
+  "metric": "roe",
+  "alias": [
+   "ROE"
+  ]
+ },
+ {
+  "id": "nim",
+  "name": "NIM",
+  "full": "Net Interest Margin",
+  "group": "Laba",
+  "def": "Selisih bunga yang diterima dari kredit dan bunga yang dibayar ke penyimpan dana, dibanding aset produktif.",
+  "formula": "Pendapatan bunga bersih ÷ rata-rata aset produktif",
+  "read": "Tinggi berarti margin tebal, tetapi sering datang bersama risiko kredit yang lebih besar. Bank mikro wajar lebih tinggi.",
+  "metric": "nim",
+  "alias": [
+   "NIM",
+   "margin bunga"
+  ]
+ },
+ {
+  "id": "cir",
+  "name": "CIR",
+  "full": "Cost to Income Ratio",
+  "group": "Laba",
+  "def": "Porsi pendapatan yang habis untuk biaya operasional seperti gaji, cabang, dan teknologi.",
+  "formula": "Biaya operasional ÷ pendapatan operasional",
+  "read": "Makin rendah makin efisien. Di bawah 40% tergolong sangat baik.",
+  "metric": "cir",
+  "alias": [
+   "CIR"
+  ]
+ },
+ {
+  "id": "bopo",
+  "name": "BOPO",
+  "full": "Beban Operasional terhadap Pendapatan Operasional",
+  "group": "Laba",
+  "def": "Ukuran efisiensi versi OJK. Mirip CIR, tetapi biaya bunga dan pencadangan ikut dihitung.",
+  "formula": "Beban operasional ÷ pendapatan operasional",
+  "read": "Makin rendah makin baik. Angkanya selalu lebih tinggi dari CIR, jadi jangan dibandingkan langsung.",
+  "alias": [
+   "BOPO"
+  ]
+ },
+ {
+  "id": "npl",
+  "name": "NPL",
+  "full": "Non-Performing Loan",
+  "group": "Risiko",
+  "def": "Porsi kredit yang bermasalah: pembayaran terlambat lebih dari 90 hari atau diragukan kembali.",
+  "formula": "Kredit bermasalah ÷ total kredit",
+  "read": "Makin rendah makin baik. Batas pengawasan OJK adalah 5%.",
+  "metric": "npl",
+  "alias": [
+   "NPL",
+   "kredit macet"
+  ]
+ },
+ {
+  "id": "coc",
+  "name": "CoC",
+  "full": "Cost of Credit",
+  "group": "Risiko",
+  "def": "Biaya pencadangan untuk kredit yang mungkin macet, dibanding total kredit.",
+  "formula": "Beban pencadangan setahun ÷ rata-rata kredit",
+  "read": "Makin rendah makin baik. Biasanya bergerak lebih dulu sebelum laba turun.",
+  "metric": "coc",
+  "alias": [
+   "cost of credit",
+   "CoC",
+   "biaya kredit"
+  ]
+ },
+ {
+  "id": "car",
+  "name": "CAR",
+  "full": "Capital Adequacy Ratio",
+  "group": "Risiko",
+  "def": "Bantalan modal bank untuk menyerap kerugian.",
+  "formula": "Modal ÷ aset tertimbang menurut risiko",
+  "read": "Makin tinggi makin aman. Terlalu tinggi bisa berarti modal belum dipakai maksimal.",
+  "metric": "car",
+  "alias": [
+   "CAR"
+  ]
+ },
+ {
+  "id": "casa",
+  "name": "CASA",
+  "full": "Current Account Saving Account",
+  "group": "Pendanaan",
+  "def": "Porsi simpanan yang berupa giro dan tabungan. Ini dana murah, karena bunganya jauh di bawah deposito.",
+  "formula": "(Giro + tabungan) ÷ total simpanan",
+  "read": "Makin tinggi makin baik: biaya dana murah dan margin lebih tahan saat suku bunga naik.",
+  "metric": "casa",
+  "alias": [
+   "CASA",
+   "dana murah"
+  ]
+ },
+ {
+  "id": "ldr",
+  "name": "LDR",
+  "full": "Loan to Deposit Ratio",
+  "group": "Pendanaan",
+  "def": "Berapa banyak simpanan nasabah yang disalurkan kembali menjadi kredit.",
+  "formula": "Total kredit ÷ total simpanan",
+  "read": "Kisaran sehat sekitar 78% sampai 92%. Terlalu rendah berarti dana menganggur, terlalu tinggi berarti likuiditas ketat.",
+  "metric": "ldr",
+  "alias": [
+   "LDR"
+  ]
+ },
+ {
+  "id": "dpk",
+  "name": "DPK",
+  "full": "Dana Pihak Ketiga",
+  "group": "Pendanaan",
+  "def": "Semua simpanan nasabah: giro, tabungan, dan deposito.",
+  "formula": "Giro + tabungan + deposito",
+  "read": "Pertumbuhan DPK menentukan seberapa cepat kredit bisa tumbuh tanpa membuat LDR terlalu tinggi.",
+  "alias": [
+   "DPK"
+  ]
+ },
+ {
+  "id": "per",
+  "name": "PER",
+  "full": "Price to Earnings Ratio",
+  "group": "Harga",
+  "def": "Harga saham dibanding laba per saham. Kira-kira berapa tahun laba yang Anda bayar.",
+  "formula": "Harga saham ÷ laba per saham 12 bulan",
+  "read": "Rendah bisa berarti murah, bisa juga berarti pasar memperkirakan laba akan turun.",
+  "metric": "per",
+  "alias": [
+   "PER"
+  ]
+ },
+ {
+  "id": "pbv",
+  "name": "PBV",
+  "full": "Price to Book Value",
+  "group": "Harga",
+  "def": "Harga saham dibanding nilai buku atau modal per saham. Ukuran utama untuk menilai harga bank.",
+  "formula": "Harga saham ÷ ekuitas per saham",
+  "read": "Selalu baca bersama ROE. PBV 2,5 kali wajar untuk ROE sangat tinggi, tetapi mahal untuk ROE rendah.",
+  "metric": "pbv",
+  "alias": [
+   "PBV"
+  ]
+ },
+ {
+  "id": "implied",
+  "name": "ROE tersirat",
+  "full": "ROE yang diharapkan harga pasar",
+  "group": "Harga",
+  "def": "ROE jangka panjang yang harus dicapai bank agar harga sahamnya saat ini masuk akal.",
+  "formula": "g + PBV × (biaya modal − g)",
+  "read": "Jika lebih tinggi dari ROE sekarang, harga menuntut perbaikan. Jika lebih rendah, pasar memperkirakan penurunan.",
+  "metric": "implied_roe",
+  "alias": []
+ },
+ {
+  "id": "payout",
+  "name": "Payout",
+  "full": "Dividend Payout Ratio",
+  "group": "Harga",
+  "def": "Porsi laba yang dibagikan sebagai dividen. Sisanya menambah modal untuk tumbuh.",
+  "formula": "Dividen ÷ laba bersih",
+  "read": "Payout tinggi menyenangkan sekarang, tetapi membatasi pertumbuhan kredit jika CAR tipis.",
+  "metric": "payout",
+  "alias": [
+   "payout"
+  ]
+ },
+ {
+  "id": "ke",
+  "name": "Biaya modal",
+  "full": "Cost of Equity",
+  "group": "Harga",
+  "def": "Imbal hasil minimal yang wajar diminta pemegang saham atas risikonya.",
+  "formula": "Imbal hasil SBN 10 tahun + beta × premi risiko",
+  "read": "Naik saat suku bunga naik, dan membuat nilai wajar semua bank turun.",
+  "metric": "ke",
+  "alias": [
+   "biaya modal"
+  ]
+ },
+ {
+  "id": "foreign",
+  "name": "Aliran asing",
+  "full": "Net foreign buy atau sell",
+  "group": "Aliran dana",
+  "def": "Selisih pembelian dan penjualan saham oleh investor asing.",
+  "formula": "Beli asing − jual asing",
+  "read": "Menjelaskan tekanan harga jangka pendek, bukan kualitas bisnis. Karena itu tidak dihitung dalam skor.",
+  "alias": []
+ },
+ {
+  "id": "himbara",
+  "name": "Himbara",
+  "full": "Himpunan Bank Milik Negara",
+  "group": "Umum",
+  "def": "Kelompok bank BUMN. Di aplikasi ini: BRI, Mandiri, BNI, dan BTN. BCA adalah bank swasta.",
+  "formula": "",
+  "read": "Bank Himbara bisa menerima penugasan pemerintah, yang menjadi peluang sekaligus risiko.",
+  "alias": [
+   "Himbara"
+  ]
+ },
+ {
+  "id": "ttm",
+  "name": "12 bulan terakhir",
+  "full": "Trailing Twelve Months (TTM)",
+  "group": "Umum",
+  "def": "Jumlah empat kuartal terakhir, sehingga angka tidak terpengaruh musim.",
+  "formula": "Q4 2025 + Q1 + Q2 + Q3 2026",
+  "read": "Dipakai untuk ROE dan PER di aplikasi ini.",
+  "alias": []
+ },
+ {
+  "id": "eps",
+  "name": "EPS",
+  "full": "Earnings per Share, laba per saham",
+  "group": "Laba",
+  "def": "Laba bersih dibagi jumlah saham. Ini bagian laba untuk setiap satu lembar saham Anda.",
+  "formula": "Laba bersih ÷ jumlah saham",
+  "read": "EPS yang naik tiap tahun berarti bagian Anda membesar. Hati-hati bila laba naik tetapi jumlah saham ikut bertambah.",
+  "metric": null,
+  "alias": [
+   "laba per saham"
+  ]
+ },
+ {
+  "id": "pe_maju",
+  "name": "PE masa depan",
+  "full": "Forward Price to Earnings",
+  "group": "Harga",
+  "def": "Harga hari ini dibagi perkiraan laba per saham tahun depan. Menunjukkan berapa tahun laba yang Anda bayar bila perkiraan itu benar.",
+  "formula": "Harga sekarang ÷ perkiraan EPS",
+  "read": "PE masa depan yang lebih rendah dari PE sekarang berarti laba diperkirakan naik. Angka ini hanya sebaik perkiraan labanya.",
+  "metric": null,
+  "alias": [
+   "forward PE",
+   "PE masa depan"
+  ]
+ },
+ {
+  "id": "roi",
+  "name": "ROI",
+  "full": "Return on Investment, total hasil investasi",
+  "group": "Harga",
+  "def": "Total untung atau rugi dari uang yang ditanam: kenaikan harga ditambah dividen.",
+  "formula": "(Harga jual + dividen − harga beli) ÷ harga beli",
+  "read": "ROI 80% dalam 5 tahun tidak sama dengan 80% dalam 1 tahun. Karena itu lihat juga hasil per tahun.",
+  "metric": null,
+  "alias": []
+ },
+ {
+  "id": "tahunan",
+  "name": "Hasil per tahun",
+  "full": "Annualized return atau IRR",
+  "group": "Harga",
+  "def": "ROI yang diubah menjadi hasil rata-rata per tahun, dengan memperhitungkan kapan dividen diterima.",
+  "formula": "",
+  "read": "Bandingkan dengan imbal hasil SBN. Bila tidak lebih tinggi, risiko saham tidak terbayar.",
+  "metric": null,
+  "alias": [
+   "IRR"
+  ]
+ },
+ {
+  "id": "konsensus",
+  "name": "Konsensus analis",
+  "full": "Analyst consensus",
+  "group": "Harga",
+  "def": "Rata-rata perkiraan para analis sekuritas untuk laba atau harga saham.",
+  "formula": "",
+  "read": "Berguna sebagai pembanding, bukan kebenaran. Analis sering terlalu optimis dan bisa salah bersama-sama.",
+  "metric": null,
+  "alias": [
+   "konsensus"
+  ]
+ },
+ {
+  "id": "target",
+  "name": "Target harga",
+  "full": "Target price",
+  "group": "Harga",
+  "def": "Harga yang menurut analis wajar dalam sekitar 12 bulan ke depan.",
+  "formula": "",
+  "read": "Lihat rentang terendah dan tertingginya. Rentang lebar berarti analis tidak sepakat.",
+  "metric": null,
+  "alias": [
+   "target harga"
+  ]
+ },
+ {
+  "id": "dividen",
+  "name": "Dividen",
+  "full": "Dividend",
+  "group": "Harga",
+  "def": "Bagian laba yang dibagikan tunai kepada pemegang saham.",
+  "formula": "Laba bersih × payout",
+  "read": "Dividen besar enak diterima, tetapi laba yang ditahan adalah bahan bakar pertumbuhan bank.",
+  "metric": null,
+  "alias": [
+   "dividen"
+  ]
+ },
+ {
+  "id": "valuasi",
+  "name": "Valuasi",
+  "full": "Valuation",
+  "group": "Harga",
+  "def": "Usaha menaksir berapa nilai wajar sebuah bisnis, lalu membandingkannya dengan harga pasar.",
+  "formula": "",
+  "read": "Hasilnya selalu berupa kisaran, karena bergantung pada asumsi.",
+  "metric": null,
+  "alias": [
+   "valuasi"
+  ]
+ },
+ {
+  "id": "mos",
+  "name": "Margin of safety",
+  "full": "Batas aman",
+  "group": "Harga",
+  "def": "Selisih antara nilai wajar dan harga beli, sebagai bantalan bila perkiraan Anda salah.",
+  "formula": "(Nilai wajar − harga) ÷ nilai wajar",
+  "read": "Makin tidak pasti bisnisnya, makin tebal bantalan yang dibutuhkan.",
+  "metric": null,
+  "alias": [
+   "margin of safety"
+  ]
+ },
+ {
+  "id": "mcap",
+  "name": "Kapitalisasi pasar",
+  "full": "Market capitalization",
+  "group": "Harga",
+  "def": "Harga seluruh perusahaan menurut pasar saham.",
+  "formula": "Harga saham × jumlah saham",
+  "read": "Harga per lembar tidak menunjukkan murah atau mahal. Kapitalisasi dibanding laba yang menunjukkannya.",
+  "metric": null,
+  "alias": [
+   "kapitalisasi pasar"
+  ]
+ },
+ {
+  "id": "nii",
+  "name": "NII",
+  "full": "Net Interest Income, pendapatan bunga bersih",
+  "group": "Laba",
+  "def": "Bunga yang diterima dari kredit dikurangi bunga yang dibayar ke penabung. Sumber uang utama bank.",
+  "formula": "Pendapatan bunga − beban bunga",
+  "read": "Tumbuh karena kredit bertambah atau karena margin melebar. Yang kedua lebih mudah berbalik.",
+  "metric": null,
+  "alias": [
+   "pendapatan bunga bersih",
+   "NII"
+  ]
+ },
+ {
+  "id": "fee",
+  "name": "Pendapatan nonbunga",
+  "full": "Fee-based income",
+  "group": "Laba",
+  "def": "Pendapatan dari biaya layanan, transaksi, dan komisi, bukan dari bunga.",
+  "formula": "",
+  "read": "Lebih stabil karena tidak bergantung pada suku bunga.",
+  "metric": null,
+  "alias": [
+   "fee-based income",
+   "pendapatan nonbunga"
+  ]
+ },
+ {
+  "id": "provisi",
+  "name": "Provisi atau CKPN",
+  "full": "Cadangan kerugian penurunan nilai",
+  "group": "Risiko",
+  "def": "Uang yang disisihkan bank untuk menutup kredit yang mungkin tidak kembali.",
+  "formula": "",
+  "read": "Provisi naik menekan laba sekarang. Provisi yang tiba-tiba turun bisa membuat laba tampak lebih bagus dari kenyataannya.",
+  "metric": null,
+  "alias": [
+   "CKPN",
+   "provisi",
+   "pencadangan"
+  ]
+ },
+ {
+  "id": "lar",
+  "name": "Kredit berisiko",
+  "full": "Loan at Risk (LaR)",
+  "group": "Risiko",
+  "def": "Kredit macet ditambah kredit yang mulai menunggak dan yang pernah direstrukturisasi.",
+  "formula": "",
+  "read": "Peringatan lebih awal daripada NPL, karena masalah biasanya muncul di sini dulu.",
+  "metric": null,
+  "alias": [
+   "loan at risk",
+   "LaR",
+   "LAR"
+  ]
+ },
+ {
+  "id": "ekuitas",
+  "name": "Ekuitas",
+  "full": "Equity, modal pemegang saham",
+  "group": "Umum",
+  "def": "Kekayaan bank setelah semua utang dan simpanan nasabah dikurangi.",
+  "formula": "Aset − liabilitas",
+  "read": "Inilah yang benar-benar milik pemegang saham.",
+  "metric": null,
+  "alias": [
+   "ekuitas"
+  ]
+ },
+ {
+  "id": "moat",
+  "name": "Moat",
+  "full": "Keunggulan yang sulit ditiru",
+  "group": "Bisnis",
+  "def": "Hal yang membuat pesaing sulit merebut pelanggan, misalnya jaringan, kebiasaan nasabah, atau dana murah.",
+  "formula": "",
+  "read": "Tanyakan: bila pesaing punya uang tak terbatas, bisakah mereka meniru ini?",
+  "metric": null,
+  "alias": [
+   "moat"
+  ]
+ },
+ {
+  "id": "guidance",
+  "name": "Panduan manajemen",
+  "full": "Guidance",
+  "group": "Bisnis",
+  "def": "Target resmi yang diumumkan manajemen, misalnya pertumbuhan kredit atau NIM tahun ini.",
+  "formula": "",
+  "read": "Bandingkan target awal tahun dengan hasil akhir. Target yang diam-diam diturunkan lalu tercapai bukan prestasi.",
+  "metric": null,
+  "alias": [
+   "guidance",
+   "panduan"
+  ]
+ },
+ {
+  "id": "yoy",
+  "name": "YoY",
+  "full": "Year on Year, dibanding periode sama tahun lalu",
+  "group": "Umum",
+  "def": "Perubahan dibanding periode yang sama tahun lalu, supaya pengaruh musim hilang.",
+  "formula": "",
+  "read": "Bandingkan dengan QoQ, yaitu dibanding triwulan sebelumnya, untuk melihat arah terbaru.",
+  "metric": null,
+  "alias": [
+   "YoY",
+   "year on year"
+  ]
+ },
+ {
+  "id": "restruk",
+  "name": "Restrukturisasi kredit",
+  "full": "Loan restructuring",
+  "group": "Risiko",
+  "def": "Melonggarkan syarat cicilan untuk debitur yang kesulitan.",
+  "formula": "",
+  "read": "Bisa menyelamatkan kredit, bisa juga menunda pengakuan kredit macet.",
+  "metric": null,
+  "alias": [
+   "restrukturisasi"
+  ]
+ },
+ {
+  "id": "hapus",
+  "name": "Hapus buku",
+  "full": "Write-off",
+  "group": "Risiko",
+  "def": "Mengeluarkan kredit macet dari pembukuan setelah kerugiannya dicadangkan.",
+  "formula": "",
+  "read": "NPL bisa turun karena hapus buku, bukan karena kredit membaik.",
+  "metric": null,
+  "alias": [
+   "hapus buku",
+   "write-off"
+  ]
+ },
+ {
+  "id": "dilusi",
+  "name": "Dilusi dan rights issue",
+  "full": "Penerbitan saham baru",
+  "group": "Bisnis",
+  "def": "Penambahan saham baru untuk mencari modal, sehingga porsi pemegang saham lama mengecil bila tidak ikut membeli.",
+  "formula": "",
+  "read": "Risiko utama bank yang tumbuh cepat tetapi modalnya tipis.",
+  "metric": null,
+  "alias": [
+   "rights issue",
+   "dilusi"
+  ]
+ },
+ {
+  "id": "buyback",
+  "name": "Buyback",
+  "full": "Pembelian kembali saham",
+  "group": "Bisnis",
+  "def": "Perusahaan membeli sahamnya sendiri, sehingga laba dibagi ke lebih sedikit saham.",
+  "formula": "",
+  "read": "Baik bila dibeli saat murah dan modalnya memang berlebih.",
+  "metric": null,
+  "alias": [
+   "buyback"
+  ]
+ },
+ {
+  "id": "leverage",
+  "name": "Leverage",
+  "full": "Daya ungkit utang",
+  "group": "Risiko",
+  "def": "Berapa kali aset lebih besar daripada modal. Bank memang hidup dari dana orang lain.",
+  "formula": "Aset ÷ ekuitas",
+  "read": "Memperbesar ROE saat baik dan memperbesar kerugian saat buruk.",
+  "metric": null,
+  "alias": [
+   "leverage"
+  ]
+ },
+ {
+  "id": "likuiditas",
+  "name": "Likuiditas",
+  "full": "Liquidity",
+  "group": "Risiko",
+  "def": "Kemampuan bank membayar penarikan dana kapan saja.",
+  "formula": "",
+  "read": "Bank bisa untung tetapi tetap jatuh bila kehabisan uang tunai.",
+  "metric": null,
+  "alias": [
+   "likuiditas"
+  ]
+ },
+ {
+  "id": "sbn",
+  "name": "SBN 10 tahun",
+  "full": "Surat Berharga Negara",
+  "group": "Umum",
+  "def": "Utang pemerintah yang imbal hasilnya dipakai sebagai patokan hasil berisiko rendah.",
+  "formula": "",
+  "read": "Bila SBN memberi 8%, saham harus menjanjikan lebih dari itu agar risikonya layak.",
+  "metric": null,
+  "alias": [
+   "SBN"
+  ]
+ },
+ {
+  "id": "bi",
+  "name": "BI-Rate",
+  "full": "Suku bunga acuan Bank Indonesia",
+  "group": "Umum",
+  "def": "Bunga acuan yang memengaruhi bunga kredit dan simpanan.",
+  "formula": "",
+  "read": "Kenaikan BI-Rate biasanya menaikkan biaya dana lebih dulu, baru kemudian bunga kredit.",
+  "metric": null,
+  "alias": [
+   "BI-Rate",
+   "BI Rate"
+  ]
+ },
+ {
+  "id": "simulasi",
+  "name": "Simulasi Monte Carlo",
+  "full": "Ribuan kemungkinan masa depan",
+  "group": "Umum",
+  "def": "Menghitung ulang proyeksi ribuan kali dengan asumsi yang diacak, untuk melihat kisaran hasil.",
+  "formula": "",
+  "read": "Perhatikan lebar kisarannya, bukan hanya titik tengahnya.",
+  "metric": null,
+  "alias": []
+ },
+ {
+  "id": "kualitas",
+  "name": "Skor bisnis",
+  "full": "Penilaian 0 sampai 100",
+  "group": "Valuasi",
+  "def": "Gabungan tujuh ukuran bisnis: laba, kredit, dana, modal, margin, manajemen, dan pertumbuhan.",
+  "formula": "",
+  "read": "Harga saham tidak ikut dihitung. Bisnis bagus tetap bisa terlalu mahal.",
+  "alias": [
+   "skor bisnis"
+  ]
+ },
+ {
+  "id": "intrinsik",
+  "name": "Nilai intrinsik",
+  "full": "Intrinsic value",
+  "group": "Valuasi",
+  "def": "Perkiraan nilai sebenarnya satu saham dari laba, dividen, dan modal yang akan dihasilkan perusahaan.",
+  "formula": "Nilai kini laba atau dividen masa depan",
+  "read": "Selalu berupa perkiraan. Lihat kisarannya, bukan satu angka saja.",
+  "alias": [
+   "nilai intrinsik",
+   "harga wajar"
+  ]
+ },
+ {
+  "id": "beta",
+  "name": "Beta",
+  "full": "Kepekaan terhadap pasar",
+  "group": "Valuasi",
+  "def": "Seberapa besar saham ikut bergerak saat IHSG bergerak.",
+  "formula": "Kovarians saham dan IHSG ÷ varians IHSG",
+  "read": "Beta 1,2 berarti saham cenderung bergerak 1,2 kali IHSG. Makin tinggi, makin tinggi hasil yang dituntut.",
+  "alias": [
+   "beta"
+  ]
+ },
+ {
+  "id": "treasury",
+  "name": "Treasury AS",
+  "full": "US Treasury",
+  "group": "Ekonomi",
+  "def": "Surat utang pemerintah Amerika Serikat. Menjadi patokan bunga dunia.",
+  "formula": "",
+  "read": "Saat yield-nya naik, dana global cenderung keluar dari negara berkembang.",
+  "alias": [
+   "Treasury AS",
+   "US Treasury"
+  ]
+ },
+ {
+  "id": "inflasi",
+  "name": "Inflasi",
+  "full": "Kenaikan harga umum",
+  "group": "Ekonomi",
+  "def": "Kenaikan harga barang dan jasa dalam setahun.",
+  "formula": "",
+  "read": "Hasil investasi di bawah inflasi berarti daya beli berkurang.",
+  "alias": [
+   "inflasi"
+  ]
+ },
+ {
+  "id": "riil",
+  "name": "Bunga riil",
+  "full": "Real interest rate",
+  "group": "Ekonomi",
+  "def": "Bunga setelah dikurangi inflasi.",
+  "formula": "Bunga − inflasi",
+  "read": "Positif berarti daya beli uang bertambah.",
+  "alias": [
+   "bunga riil"
+  ]
+ },
+ {
+  "id": "kurva",
+  "name": "Kurva imbal hasil",
+  "full": "Yield curve",
+  "group": "Ekonomi",
+  "def": "Gambaran yield obligasi dari tenor pendek sampai panjang.",
+  "formula": "",
+  "read": "Bila yield pendek lebih tinggi dari yang panjang, pasar sering memperkirakan ekonomi melambat.",
+  "alias": [
+   "kurva imbal hasil",
+   "yield curve"
+  ]
+ },
+ {
+  "id": "jisdor",
+  "name": "JISDOR",
+  "full": "Jakarta Interbank Spot Dollar Rate",
+  "group": "Ekonomi",
+  "def": "Kurs acuan dolar terhadap rupiah yang diterbitkan Bank Indonesia tiap hari kerja.",
+  "formula": "",
+  "read": "Bisa sedikit berbeda dari kurs pasar yang bergerak terus.",
+  "alias": [
+   "JISDOR"
+  ]
+ },
+ {
+  "id": "dxy",
+  "name": "Indeks dolar",
+  "full": "DXY",
+  "group": "Ekonomi",
+  "def": "Kekuatan dolar terhadap enam mata uang utama dunia.",
+  "formula": "",
+  "read": "Naik berarti dolar menguat secara umum, bukan hanya terhadap rupiah.",
+  "alias": [
+   "indeks dolar",
+   "DXY"
+  ]
+ },
+ {
+  "id": "durasi",
+  "name": "Durasi",
+  "full": "Modified duration",
+  "group": "Obligasi",
+  "def": "Kepekaan harga obligasi terhadap perubahan yield.",
+  "formula": "Penurunan harga ≈ durasi × kenaikan yield",
+  "read": "Durasi 7 berarti harga turun sekitar 7% bila yield naik 1 poin.",
+  "alias": [
+   "durasi"
+  ]
+ },
+ {
+  "id": "tenor",
+  "name": "Tenor",
+  "full": "Jatuh tempo",
+  "group": "Obligasi",
+  "def": "Lama waktu sampai pokok obligasi dikembalikan.",
+  "formula": "",
+  "read": "Tenor panjang biasanya memberi yield lebih tinggi, tetapi harganya lebih bergejolak.",
+  "alias": [
+   "tenor"
+  ]
+ },
+ {
+  "id": "yield",
+  "name": "Yield",
+  "full": "Imbal hasil",
+  "group": "Obligasi",
+  "def": "Hasil tahunan obligasi bila dibeli di harga sekarang dan dipegang sampai jatuh tempo.",
+  "formula": "",
+  "read": "Yield naik berarti harga obligasi turun.",
+  "alias": [
+   "yield",
+   "imbal hasil"
+  ]
+ },
+ {
+  "id": "volatilitas",
+  "name": "Gejolak",
+  "full": "Volatility",
+  "group": "Portofolio",
+  "def": "Seberapa jauh hasil biasanya menyimpang dari rata-ratanya dalam setahun.",
+  "formula": "Simpangan baku return tahunan",
+  "read": "Gejolak 20% berarti hasil naik atau turun 20 poin dari perkiraan masih biasa.",
+  "alias": [
+   "volatilitas",
+   "gejolak"
+  ]
+ },
+ {
+  "id": "diversifikasi",
+  "name": "Diversifikasi",
+  "full": "Menyebar risiko",
+  "group": "Portofolio",
+  "def": "Membagi dana ke aset yang tidak bergerak searah.",
+  "formula": "",
+  "read": "Mengurangi gejolak, tetapi tidak menghapus risiko rugi.",
+  "alias": [
+   "diversifikasi"
+  ]
+ },
+ {
+  "id": "korelasi",
+  "name": "Korelasi",
+  "full": "Correlation",
+  "group": "Portofolio",
+  "def": "Ukuran seberapa sering dua aset bergerak searah.",
+  "formula": "Angka dari −1 sampai 1",
+  "read": "Mendekati 1 berarti hampir selalu searah, jadi manfaat menyebar dana kecil. Mendekati 0 berarti tidak berhubungan.",
+  "alias": [
+   "korelasi"
+  ]
+ }
+]

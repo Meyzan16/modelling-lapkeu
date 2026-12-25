@@ -1,0 +1,655 @@
+{
+ "as_of": "2026-12-23",
+ "macro": {
+  "rf": 0.081204,
+  "erp": 0.055,
+  "bi_rate": 0.0625,
+  "terminal_growth": 0.06,
+  "note": "SBN 10 tahun dari PHEI, BI-Rate dari Bank Indonesia. Premi risiko dan beta adalah asumsi model."
+ },
+ "banks": {
+  "BBCA": {
+   "name": "Bank Central Asia",
+   "short": "BCA",
+   "owner": "Swasta (Grup Djarum)",
+   "price": 5950.0,
+   "shares": 122.876,
+   "ttm": {
+    "net": 59.356,
+    "nii": 88.896,
+    "pretax": 73.271
+   },
+   "loans": 1030.07,
+   "assets": 1641.51,
+   "equity": 283.42,
+   "beta": 0.9,
+   "metrics": {
+    "nim": 0.0541,
+    "npl": 0.0179,
+    "coc": 0.00362,
+    "car": 0.2751,
+    "ldr": 0.7982,
+    "casa": 0.84777,
+    "cir": 0.2971
+   },
+   "notes": {
+    "nim": "Laporan resmi 2026-09, halaman 5.",
+    "ldr": "Laporan resmi 2026-09, halaman 5.",
+    "npl": "Laporan resmi 2026-09, halaman 5.",
+    "coc": "Laporan resmi 2026-09, halaman 3. Dihitung dari pos laporan konsolidasi.",
+    "car": "Laporan resmi 2026-09, halaman 5.",
+    "casa": "Laporan resmi 2026-09, halaman 2. Dihitung dari pos laporan konsolidasi.",
+    "cir": "Laporan resmi 2026-09, halaman 5."
+   },
+   "payout": 0.72,
+   "growth": 0.105,
+   "coc_cycle": 0.005,
+   "history": {
+    "2022": [
+     40.736,
+     65.702,
+     221.019
+    ],
+    "2023": [
+     48.639,
+     77.05,
+     242.356
+    ],
+    "2024": [
+     54.836,
+     84.361,
+     262.641
+    ],
+    "2025": [
+     57.537,
+     87.716,
+     281.467
+    ]
+   },
+   "ytd": {
+    "net": 45.2,
+    "yoy": 0.042
+   },
+   "ttm_end": "2026-09",
+   "consensus": {
+    "eps": {
+     "2026": 490.337,
+     "2027": 530.82965
+    },
+    "analysts": 25,
+    "target": 7139.68,
+    "low": 4800.0,
+    "high": 10100.0,
+    "date": "2026-12-25"
+   },
+   "official": {
+    "period": "2026-09",
+    "now": {
+     "car": 0.2751,
+     "npl": 0.0179,
+     "npl_net": 0.0072,
+     "lar": 0.0459,
+     "roe": 0.239,
+     "nim": 0.0541,
+     "bopo": 0.4097,
+     "cir": 0.2971,
+     "ldr": 0.7982,
+     "casa": 0.8477667846140677,
+     "coc": 0.0036192904235807753
+    },
+    "prev": {
+     "car": 0.2994,
+     "npl": 0.021,
+     "npl_net": 0.0077,
+     "lar": 0.0552,
+     "roe": 0.2408,
+     "nim": 0.0576,
+     "bopo": 0.4085,
+     "cir": 0.2919,
+     "ldr": 0.7559
+    },
+    "page": {
+     "car": 5,
+     "npl": 5,
+     "npl_net": 5,
+     "lar": 5,
+     "roe": 5,
+     "nim": 5,
+     "bopo": 5,
+     "cir": 5,
+     "ldr": 5,
+     "loans": 1,
+     "giro": 2,
+     "savings": 2,
+     "time": 2,
+     "fee": 3,
+     "impairment": 3,
+     "staff": 3,
+     "profit": 3,
+     "casa": 2,
+     "coc": 3
+    },
+    "amounts": {
+     "loans": [
+      1049.154677,
+      979.699732
+     ],
+     "giro": [
+      463.061085,
+      434.453871
+     ],
+     "savings": [
+      640.118763,
+      610.785794
+     ],
+     "time": [
+      198.097659,
+      203.804633
+     ],
+     "fee": [
+      15.575686,
+      14.388352
+     ],
+     "impairment": [
+      2.75363,
+      3.522726
+     ],
+     "staff": [
+      13.352596,
+      13.472768
+     ],
+     "profit": [
+      45.238712,
+      43.413463
+     ]
+    },
+    "prev_year_end": {
+     "casa": 0.8368315412621179
+    },
+    "url": "https://www.bca.co.id/-/media/Feature/Report/File/S8/Laporan-Triwulan/2026/20261027-laporan-keuangan-september-2026.pdf",
+    "fetched": "2026-12-24",
+    "crosschecked": true
+   }
+  },
+  "BBRI": {
+   "name": "Bank Rakyat Indonesia",
+   "short": "BRI",
+   "owner": "BUMN (Himbara)",
+   "price": 2990.0,
+   "shares": 150.677,
+   "ttm": {
+    "net": 63.563,
+    "nii": 142.808,
+    "pretax": 80.938
+   },
+   "loans": 1556.78,
+   "assets": 2337.6,
+   "equity": 338.86,
+   "beta": 1.2,
+   "metrics": {
+    "nim": 0.0616,
+    "npl": 0.0307,
+    "coc": 0.03049,
+    "car": 0.2062,
+    "ldr": 0.8822,
+    "casa": 0.70029,
+    "cir": 0.3852
+   },
+   "notes": {
+    "nim": "Laporan resmi 2026-09, halaman 11.",
+    "npl": "Laporan resmi 2026-09, halaman 11.",
+    "ldr": "Laporan resmi 2026-09, halaman 11.",
+    "coc": "Laporan resmi 2026-09, halaman 4. Dihitung dari pos laporan konsolidasi.",
+    "car": "Laporan resmi 2026-09, halaman 11.",
+    "casa": "Laporan resmi 2026-09, halaman 2. Dihitung dari pos laporan konsolidasi.",
+    "cir": "Laporan resmi 2026-09, halaman 11."
+   },
+   "payout": 0.85,
+   "growth": 0.1,
+   "coc_cycle": 0.029,
+   "history": {
+    "2022": [
+     51.17,
+     115.487,
+     299.294
+    ],
+    "2023": [
+     60.1,
+     125.612,
+     311.466
+    ],
+    "2024": [
+     59.945,
+     129.671,
+     317.028
+    ],
+    "2025": [
+     56.652,
+     136.846,
+     324.034
+    ]
+   },
+   "ytd": {
+    "net": 48.2,
+    "yoy": 0.168
+   },
+   "ttm_end": "2026-09",
+   "consensus": {
+    "eps": {
+     "2026": 396.7261,
+     "2027": 420.66452
+    },
+    "analysts": 22,
+    "target": 3381.818,
+    "low": 2250.0,
+    "high": 4500.0,
+    "date": "2026-12-25"
+   },
+   "official": {
+    "period": "2026-09",
+    "now": {
+     "car": 0.2062,
+     "npl": 0.0307,
+     "npl_net": 0.01,
+     "lar": 0.0953,
+     "roe": 0.2211,
+     "nim": 0.0616,
+     "bopo": 0.7064,
+     "cir": 0.3852,
+     "ldr": 0.8822,
+     "casa": 0.7002915365567647,
+     "coc": 0.030486823869895995
+    },
+    "prev": {
+     "car": 0.2301,
+     "npl": 0.0329,
+     "npl_net": 0.0104,
+     "lar": 0.1111,
+     "roe": 0.2044,
+     "nim": 0.0653,
+     "bopo": 0.7189,
+     "cir": 0.3868,
+     "ldr": 0.8705
+    },
+    "page": {
+     "car": 11,
+     "npl": 11,
+     "npl_net": 11,
+     "lar": 11,
+     "roe": 11,
+     "nim": 11,
+     "bopo": 11,
+     "cir": 11,
+     "ldr": 11,
+     "loans": 2,
+     "giro": 2,
+     "savings": 2,
+     "time": 2,
+     "fee": 4,
+     "impairment": 4,
+     "staff": 4,
+     "profit": 4,
+     "casa": 2,
+     "coc": 4
+    },
+    "amounts": {
+     "loans": [
+      1583.76597,
+      1460.729418
+     ],
+     "giro": [
+      518.698382,
+      448.20367
+     ],
+     "savings": [
+      637.705244,
+      587.585862
+     ],
+     "time": [
+      494.913812,
+      431.054307
+     ],
+     "fee": [
+      16.802522,
+      15.703691
+     ],
+     "impairment": [
+      34.806373,
+      33.588554
+     ],
+     "staff": [
+      32.47993,
+      32.663431
+     ],
+     "profit": [
+      48.158345,
+      41.232236
+     ]
+    },
+    "prev_year_end": {
+     "casa": 0.7061348348479514
+    },
+    "url": "https://www.ir-bri.com/misc/QR/2026/BRI-Lapkeu-Q3-2026-Eng.pdf",
+    "fetched": "2026-12-24",
+    "crosschecked": true
+   }
+  },
+  "BMRI": {
+   "name": "Bank Mandiri",
+   "short": "Mandiri",
+   "owner": "BUMN (Himbara)",
+   "price": 3950.0,
+   "shares": 92.848,
+   "ttm": {
+    "net": 64.098,
+    "nii": 94.054,
+    "pretax": 82.703
+   },
+   "loans": 1650.54,
+   "assets": 2588.3,
+   "equity": 294.04,
+   "beta": 1.2,
+   "metrics": {
+    "nim": 0.0421,
+    "npl": 0.0098,
+    "coc": 0.00646,
+    "car": 0.1839,
+    "ldr": 0.912,
+    "casa": 0.70566,
+    "cir": 0.3608
+   },
+   "notes": {
+    "nim": "Laporan resmi 2026-09, halaman 1.",
+    "history": "Total aset turun dari Rp2.830 T (2025) ke Rp2.433 T (Maret 2026) di data Yahoo, jadi cakupan konsolidasi tampaknya berubah. Bandingkan 2026 dengan tahun lalu secara hati-hati.",
+    "npl": "Laporan resmi 2026-09, halaman 1.",
+    "coc": "Laporan resmi 2026-09, halaman 1. Dihitung dari pos laporan konsolidasi.",
+    "car": "Laporan resmi 2026-09, halaman 1.",
+    "ldr": "Laporan resmi 2026-09, halaman 1.",
+    "casa": "Laporan resmi 2026-09, halaman 1. Dihitung dari pos laporan konsolidasi.",
+    "cir": "Laporan resmi 2026-09, halaman 1."
+   },
+   "payout": 0.75,
+   "growth": 0.11,
+   "coc_cycle": 0.009,
+   "history": {
+    "2022": [
+     41.171,
+     76.245,
+     229.679
+    ],
+    "2023": [
+     55.06,
+     83.655,
+     260.853
+    ],
+    "2024": [
+     55.783,
+     88.916,
+     283.796
+    ],
+    "2025": [
+     56.294,
+     91.57,
+     293.751
+    ]
+   },
+   "ytd": {
+    "net": 45.5,
+    "yoy": 0.207
+   },
+   "ttm_end": "2026-09",
+   "consensus": {
+    "eps": {
+     "2026": 626.20593,
+     "2027": 657.3131
+    },
+    "analysts": 24,
+    "target": 4680.5835,
+    "low": 3240.0,
+    "high": 6400.0,
+    "date": "2026-12-25"
+   },
+   "official": {
+    "period": "2026-09",
+    "now": {
+     "car": 0.1839,
+     "npl": 0.0098,
+     "npl_net": 0.0038,
+     "lar": 0.0693,
+     "roe": 0.2362,
+     "nim": 0.0421,
+     "bopo": 0.5929,
+     "cir": 0.3608,
+     "ldr": 0.912,
+     "casa": 0.7056571782437503,
+     "coc": 0.006463014383178777
+    },
+    "prev": {
+     "car": 0.1904,
+     "npl": 0.0103,
+     "npl_net": 0.004,
+     "lar": 0.0657,
+     "roe": 0.2124,
+     "nim": 0.0459,
+     "bopo": 0.6348,
+     "cir": 0.4305,
+     "ldr": 0.9255
+    },
+    "page": {
+     "car": 1,
+     "npl": 1,
+     "npl_net": 1,
+     "lar": 1,
+     "roe": 1,
+     "nim": 1,
+     "bopo": 1,
+     "cir": 1,
+     "ldr": 1,
+     "loans": 1,
+     "giro": 1,
+     "savings": 1,
+     "time": 1,
+     "fee": 1,
+     "impairment": 1,
+     "staff": 1,
+     "profit": 1,
+     "casa": 1,
+     "coc": 1
+    },
+    "amounts": {
+     "loans": [
+      1645.272499,
+      1849.967956
+     ],
+     "giro": [
+      679.138558,
+      710.146853
+     ],
+     "savings": [
+      594.297501,
+      721.231509
+     ],
+     "time": [
+      531.174024,
+      674.385789
+     ],
+     "fee": [
+      20.027303,
+      19.206184
+     ],
+     "impairment": [
+      8.471171,
+      9.171759
+     ],
+     "staff": [
+      16.794206,
+      20.203349
+     ],
+     "profit": [
+      47.109523,
+      41.372941
+     ]
+    },
+    "prev_year_end": {
+     "casa": 0.6797429623446942
+    },
+    "url": "https://www.bankmandiri.co.id/documents/38265486/0/Publikasi+Q3+2026_English+Final+%281%29.pdf/fc25d0a0-fcfe-9791-7b8f-605eef8173b3?t=1792770174916",
+    "fetched": "2026-12-24",
+    "crosschecked": true
+   }
+  },
+  "BBNI": {
+   "name": "Bank Negara Indonesia",
+   "short": "BNI",
+   "owner": "BUMN (Himbara)",
+   "price": 3290.0,
+   "shares": 37.283,
+   "ttm": {
+    "net": 21.042,
+    "nii": 44.319,
+    "pretax": 26.105
+   },
+   "loans": 954.84,
+   "assets": 1481.83,
+   "equity": 169.87,
+   "beta": 1.3,
+   "metrics": {
+    "nim": 0.035,
+    "npl": 0.019,
+    "coc": 0.01,
+    "car": 0.192,
+    "ldr": 0.879,
+    "casa": 0.652,
+    "cir": null
+   },
+   "notes": {
+    "nim": "Sembilan bulan. Kuartal III saja 3,3%.",
+    "coc": "Sembilan bulan. Kuartal III saja 0,7%."
+   },
+   "payout": 0.6,
+   "growth": 0.105,
+   "coc_cycle": 0.011,
+   "history": {
+    "2022": [
+     18.312,
+     41.321,
+     135.816
+    ],
+    "2023": [
+     20.909,
+     41.276,
+     149.666
+    ],
+    "2024": [
+     21.464,
+     40.48,
+     162.071
+    ],
+    "2025": [
+     20.041,
+     40.333,
+     171.73
+    ]
+   },
+   "ytd": {
+    "net": 16.1,
+    "yoy": 0.066
+   },
+   "ttm_end": "2026-09",
+   "consensus": {
+    "eps": {
+     "2026": 574.3602,
+     "2027": 620.59564
+    },
+    "analysts": 22,
+    "target": 4084.4546,
+    "low": 2550.0,
+    "high": 5500.0,
+    "date": "2026-12-25"
+   }
+  },
+  "BBTN": {
+   "name": "Bank Tabungan Negara",
+   "short": "BTN",
+   "owner": "BUMN (Himbara)",
+   "price": 905.0,
+   "shares": 14.034,
+   "ttm": {
+    "net": 4.02,
+    "nii": 15.26,
+    "pretax": 5.04
+   },
+   "loans": 402.9,
+   "assets": 545.2,
+   "equity": 37.99,
+   "beta": 1.5,
+   "metrics": {
+    "nim": 0.034,
+    "npl": 0.029,
+    "coc": 0.01,
+    "car": 0.19,
+    "ldr": 0.979,
+    "casa": 0.507,
+    "cir": null
+   },
+   "notes": {
+    "nim": "Sembilan bulan. Kuartal III saja 3,1%.",
+    "ttm": "NII dan laba sebelum pajak kuartal III diperkirakan dari NIM dan laba bersih, karena belum ada di Yahoo. Kredit dan aset per Juni 2026.",
+    "coc": "Sembilan bulan. Kuartal III saja 1,4%."
+   },
+   "payout": 0.2,
+   "growth": 0.09,
+   "coc_cycle": 0.012,
+   "history": {
+    "2022": [
+     3.045,
+     13.196,
+     25.909
+    ],
+    "2023": [
+     3.501,
+     11.316,
+     30.479
+    ],
+    "2024": [
+     3.007,
+     9.359,
+     32.572
+    ],
+    "2025": [
+     3.501,
+     15.969,
+     36.21
+    ]
+   },
+   "ytd": {
+    "net": 2.82,
+    "yoy": 0.226
+   },
+   "consensus": {
+    "eps": {
+     "2026": 274.57382,
+     "2027": 299.75165
+    },
+    "analysts": 16,
+    "target": 1375.0,
+    "low": 1000.0,
+    "high": 1600.0,
+    "date": "2026-12-25"
+   }
+  }
+ },
+ "foreign_ytd": {
+  "period": "1 Jan sampai 16 Okt 2026",
+  "unit": "Rp triliun",
+  "source": "RTI Business via Rancak Media",
+  "url": "https://www.rancakmedia.com/finance/102545/ihsg-plunges-foreigners-net-sell-trillions-in-bbca-bmri/",
+  "net": {
+   "BBCA": -34.4,
+   "BMRI": -16.8,
+   "BBRI": -13.4,
+   "BBNI": -3.4,
+   "BBTN": null
+  }
+ }
+}
